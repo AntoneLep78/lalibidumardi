@@ -74,6 +74,8 @@ ${site.gtm_id ? `<div class="consent" id="consent" role="dialog" aria-modal="fal
 ` : ""}${footer()}
 <button type="button" class="totop" aria-label="Remonter en haut de la page" hidden>↑ Top</button>
 <script src="/main.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>`;
 }
