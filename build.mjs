@@ -74,7 +74,9 @@ ${site.gtm_id ? `<div class="consent" id="consent" role="dialog" aria-modal="fal
 ` : ""}${footer()}
 <button type="button" class="totop" aria-label="Remonter en haut de la page" hidden>↑ Top</button>
 <script src="/main.js" defer></script>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){try{if(localStorage.getItem("va-disable"))return null}catch(x){}return e})</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va("beforeSend",function(e){try{if(localStorage.getItem("va-disable"))return null}catch(x){}if(e.type==="pageview")suivreCampagne(e.url);return e});
+// Campagnes : page vue virtuelle /campagne-utm/<source>/<campagne>/<page>, lue à part par le dashboard (utm_* indisponible en plan Hobby)
+var suivreCampagne=function(u){try{u=new URL(u);var c=function(k){return(u.searchParams.get(k)||"").trim().toLowerCase().replace(/[^a-z0-9._-]+/g,"-").slice(0,60)},s=c("utm_source");if(s)setTimeout(function(){window.va("pageview",{route:"/campagne-utm/"+s,path:"/campagne-utm/"+s+"/"+(c("utm_campaign")||"-")+u.pathname})},0)}catch(x){}}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>`;
